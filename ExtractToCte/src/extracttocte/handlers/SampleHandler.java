@@ -8,12 +8,15 @@ import org.eclipse.jface.dialogs.InputDialog;
 import org.eclipse.jface.dialogs.MessageDialog;
 import org.eclipse.jface.text.IDocument;
 import org.eclipse.jface.text.ITextSelection;
+import org.eclipse.jface.viewers.ArrayContentProvider;
 import org.eclipse.jface.viewers.LabelProvider;
+import org.eclipse.jface.viewers.Viewer;
+import org.eclipse.jface.viewers.ViewerComparator;
 import org.eclipse.jface.window.Window;
 import org.eclipse.ui.IEditorPart;
 import org.eclipse.ui.IWorkbenchPage;
 import org.eclipse.ui.IWorkbenchWindow;
-import org.eclipse.ui.dialogs.ElementListSelectionDialog;
+import org.eclipse.ui.dialogs.ListDialog;
 import org.eclipse.ui.handlers.HandlerUtil;
 import org.eclipse.ui.texteditor.ITextEditor;
 import com.github.vertical_blank.sqlformatter.SqlFormatter;
@@ -115,14 +118,21 @@ public class SampleHandler extends AbstractHandler {
 						names[i] = (sp > 0) ? s.substring(0, sp).trim() : s;
 					}
 				}
-				ElementListSelectionDialog selDialog = new ElementListSelectionDialog(window.getShell(), new LabelProvider());
-				selDialog.setElements(names);
+				ListDialog selDialog = new ListDialog(window.getShell());
+				selDialog.setContentProvider(ArrayContentProvider.getInstance());
+				selDialog.setLabelProvider(new LabelProvider());
+				// preserve insertion order by providing the names array as input (ArrayContentProvider preserves order)
+				selDialog.setInput(names);
 				selDialog.setTitle("CTEs existentes");
 				selDialog.setMessage("Selecione um CTE existente para posicionar o novo CTE:");
 				if (selDialog.open() != Window.OK) {
 					return null;
 				}
-				String chosen = (String) selDialog.getFirstResult();
+				Object[] results = selDialog.getResult();
+				if (results == null || results.length == 0) {
+					return null;
+				}
+				String chosen = (String) results[0];
 				int chosenIndex = -1;
 				for (int i = 0; i < names.length; i++) {
 					if (names[i].equals(chosen)) {

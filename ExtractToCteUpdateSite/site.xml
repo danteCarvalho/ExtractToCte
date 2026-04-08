@@ -3,5 +3,5 @@
    <description name="ExtractToCteUpdateSite">
       ExtractToCteUpdateSite
    </description>
-   <feature url="features/ExtractToCteFeature_1.0.0.jar" id="ExtractToCteFeature" version="1.0.0"/>
+   <feature url="features/ExtractToCteFeature_1.0.1.jar" id="ExtractToCteFeature" version="1.0.1"/>
 </site>
