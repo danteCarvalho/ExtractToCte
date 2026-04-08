@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+
+   <extension
+         point="org.eclipse.ui.commands">
+      <category
+            id="ExtractToCte.commands.category"
+            name="Extract To Cte">
+      </category>
+      <command
+            categoryId="ExtractToCte.commands.category"
+            name="Extract To Cte"
+            id="ExtractToCte.commands.sampleCommand">
+      </command>
+   </extension>
+   <extension
+         point="org.eclipse.ui.handlers">
+      <handler
+            class="extracttocte.handlers.SampleHandler"
+            commandId="ExtractToCte.commands.sampleCommand">
+      </handler>
+   </extension>
+   <extension
+         point="org.eclipse.ui.bindings">
+      <key
+            commandId="ExtractToCte.commands.sampleCommand"
+            schemeId="org.eclipse.ui.defaultAcceleratorConfiguration"
+            contextId="org.eclipse.ui.contexts.window"
+            sequence="M1+Shift+5">
+      </key>
+   </extension>
+
+</plugin>

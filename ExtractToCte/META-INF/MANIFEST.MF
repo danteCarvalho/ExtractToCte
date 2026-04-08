@@ -1,0 +1,16 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: ExtractToCte
+Bundle-SymbolicName: ExtractToCte;singleton:=true
+Bundle-Version: 1.0.0
+Require-Bundle: org.eclipse.ui,
+ org.eclipse.ui.ide,
+ org.eclipse.ui.editors,
+ org.eclipse.core.runtime,
+ org.eclipse.jface.text,
+ com.github.jsqlparser
+Automatic-Module-Name: ExtractToCte
+Bundle-RequiredExecutionEnvironment: JavaSE-11
+Export-Package: extracttocte.handlers
+Bundle-ClassPath: target/, lib/sql-formatter.jar,
+ .

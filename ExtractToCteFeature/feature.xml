@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feature
+      id="ExtractToCteFeature"
+      label="ExtractToCteFeature"
+      version="1.0.0">
+
+   <description url="http://www.example.com/description">
+      This plugin can extract a select to a CTE
+   </description>
+
+   <copyright url="http://www.example.com/copyright">
+      No copyright
+   </copyright>
+
+   <license url="http://www.example.com/license">
+       MIT
+   </license>
+
+   <plugin
+         id="ExtractToCte"
+         version="1.0.0"/>
+
+</feature>
