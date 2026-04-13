@@ -10,8 +10,6 @@ import org.eclipse.jface.text.IDocument;
 import org.eclipse.jface.text.ITextSelection;
 import org.eclipse.jface.viewers.ArrayContentProvider;
 import org.eclipse.jface.viewers.LabelProvider;
-import org.eclipse.jface.viewers.Viewer;
-import org.eclipse.jface.viewers.ViewerComparator;
 import org.eclipse.jface.window.Window;
 import org.eclipse.ui.IEditorPart;
 import org.eclipse.ui.IWorkbenchPage;
@@ -68,18 +66,6 @@ public class SampleHandler extends AbstractHandler {
 			}
 			// Use the string form of the inner Select (this will be used to find/replace in the full SQL)
 			String selectTextNormalized = selectStmt.toString();
-			// Now parse the whole document to detect existing WITH items
-			String fullSql = document.get();
-			Select fullStmt = (Select) CCJSqlParserUtil.parse(fullSql);
-			List<String> existingWithStrings = new ArrayList<>();
-			List<?> withs = fullStmt.getWithItemsList();
-			if (withs != null) {
-				for (Object w : withs) {
-					if (w != null) {
-						existingWithStrings.add(w.toString());
-					}
-				}
-			}
 			String cteName;
 			// Ask for CTE name first
 			InputDialog nameDlg = new InputDialog(window.getShell(), "Extrair para CTE", "Nome do CTE:", null, null);
@@ -90,17 +76,35 @@ public class SampleHandler extends AbstractHandler {
 			if (cteName == null || cteName.trim().isEmpty()) {
 				return null;
 			}
-			// Build new WithItem string from the selected Select
-			String newWithString = cteName + " AS (\n" + selectTextNormalized + "\n)";
+			// Now parse the whole document to detect existing WITH items
+			String fullSql = document.get();
+			Select fullStmt = (Select) CCJSqlParserUtil.parse(fullSql);
+			
 			// Replace the selected select directly inside fullSql (document) -> fullSql
+			
 			int selOffset = selection.getOffset();
 			int selLength = selection.getLength();
 			if (selOffset >= 0 && selOffset + selLength <= fullSql.length()) {
 				fullSql = fullSql.substring(0, selOffset) + " " + text + cteName + " " + fullSql.substring(selOffset + selLength);
 			}
 			fullStmt = (Select) CCJSqlParserUtil.parse(fullSql);
+			
+			List<String> existingWithStrings = new ArrayList<>();
+			List<?> withs = fullStmt.getWithItemsList();
+			if (withs != null) {
+				for (Object w : withs) {
+					if (w != null) {
+						existingWithStrings.add(w.toString());
+					}
+				}
+			}
+			
+			
+			
+			
 			fullStmt.setWithItemsList(null);
 			fullSql = fullStmt.toString();
+			
 			String updatedSql;
 			if (!existingWithStrings.isEmpty()) {
 				// Extract names from existingWithStrings (try to get prefix before ' AS')
@@ -152,6 +156,7 @@ public class SampleHandler extends AbstractHandler {
 				int insertIndex = chosenIndex + (pos == 1 ? 1 : 0);
 				// Build new list of with strings with insertion
 				List<String> newWithList = new ArrayList<>(existingWithStrings);
+				String newWithString = cteName + " AS (\n" + selectTextNormalized + "\n)";
 				newWithList.add(insertIndex, newWithString);
 				// Build the WITH clause
 				StringBuilder withClause = new StringBuilder();
